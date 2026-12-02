@@ -627,3 +627,10 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) var(--pad
 .hero-h .line.sm{font-size:.42em;letter-spacing:-.025em;color:var(--mut);margin-top:.2em}
 .hero h1 .line:nth-child(3)>span{animation-delay:.22s}
 .organic-note{text-align:center;margin:1.4rem 0 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+
+/* end-to-end strip under the services heading */
+.e2e{list-style:none;padding:0;margin:0 0 3rem;display:flex;flex-wrap:wrap;gap:.55rem;counter-reset:e2e}
+.e2e li{counter-increment:e2e;display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .95rem;border:1px solid var(--line-2);border-radius:999px;background:var(--ink-2);font-size:.86rem}
+.e2e li::before{content:counter(e2e,decimal-leading-zero);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--brass)}
+.e2e li:first-child{border-color:rgba(198,166,103,.6);background:rgba(198,166,103,.08)}
+.e2e b{font-weight:600}
