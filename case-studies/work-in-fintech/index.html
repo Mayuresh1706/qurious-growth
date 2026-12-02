@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var d=document.documentElement,t="dark";try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark"){localStorage.setItem("qg-theme",q);t=q}else{t=localStorage.getItem("qg-theme")||"dark"}}catch(e){}d.setAttribute("data-theme",t)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://www.quriousgrowth.com/case-studies/work-in-fintech">
 <meta property="og:title" content="How Work in Fintech became the podcast fintech's top CEOs say yes to">
@@ -34,6 +35,17 @@
   --read:720px; --wide:1120px;
   color-scheme:dark;
 }
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{
+  --ink:#FFFFFF; --ink-2:#F6F5F1; --ink-3:#EFEDE7;
+  --line:#E7E4DC; --line-2:#D8D4C9;
+  --fg:#111114; --mut:#5C5A55; --mut-2:#8B887F;
+  --brass:#9A7B3C; --brass-2:#7A5F28; --brass-wash:rgba(154,123,60,.08);
+  --nav-bg:rgba(255,255,255,.82); --logo-filter:none; --logo-blend:multiply; --fill-from:#C6A667;
+  color-scheme:light;
+}
+[data-theme="light"] .post{box-shadow:0 1px 2px rgba(17,17,20,.05)}
+[data-theme="light"] .post:hover{border-color:var(--brass);box-shadow:0 18px 40px -24px rgba(17,17,20,.25)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--fg);font-family:var(--f-display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -272,10 +284,9 @@ footer .brand{color:var(--fg)}
   html{scroll-behavior:auto}
 }
 
-.theme{display:inline-flex;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:var(--ink-2);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
-.theme a{text-decoration:none;padding:6px 11px;border-radius:999px;color:var(--mut);line-height:1}
-.theme a[aria-current="page"]{background:var(--fg);color:var(--ink)}
-.theme a:not([aria-current]):hover{color:var(--fg)}
+.theme{display:inline-flex;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:var(--ink-2);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--mut)}
+.theme span{padding:6px 11px;border-radius:999px;line-height:1;transition:background .25s,color .25s}
+:root:not([data-theme="light"]) .theme [data-t="dark"],:root[data-theme="light"] .theme [data-t="light"]{background:var(--fg);color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-links a.active{color:var(--fg)}
 .f-links{display:flex;gap:20px;flex-wrap:wrap}
@@ -305,7 +316,7 @@ footer .brand{color:var(--fg)}
       <a href="/blog/index.html">Blog</a>
     </div>
     <div class="nav-right">
-      <div class="theme" role="group" aria-label="Page theme"><a href="/case-studies/work-in-fintech" aria-current="page">Dark</a><a href="/case-studies/work-in-fintech/light">Light</a></div>
+      <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span data-t="dark">Dark</span><span data-t="light">Light</span></button>
       <a class="btn nav-btn" href="/contact.html">Book a call <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </nav>
@@ -617,6 +628,18 @@ footer .brand{color:var(--fg)}
       navigator.clipboard.writeText(url).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy link'},1800);},fallback);
     }catch(e){fallback();}
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function label(b){var l=root.getAttribute('data-theme')==='light';b.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');b.setAttribute('aria-pressed',l?'true':'false');}
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(b){label(b);b.addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('qg-theme',n)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('theme',n);history.replaceState(null,'',u)}catch(e){}
+    document.querySelectorAll('[data-theme-toggle]').forEach(label);
+  });});
 })();
 </script>
 </body>

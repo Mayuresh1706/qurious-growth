@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var d=document.documentElement,t="dark";try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark"){localStorage.setItem("qg-theme",q);t=q}else{t=localStorage.getItem("qg-theme")||"dark"}}catch(e){}d.setAttribute("data-theme",t)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog | Qurious Growth</title>
 <meta name="description" content="Notes on podcast distribution, guest booking and content leverage for fintech, retail, VC and capital markets brands.">
@@ -22,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/main.css?v=theme1">
 </head>
 <body data-page="blog">
 <header class="nav">
@@ -44,8 +45,11 @@
       <li><a href="../blog/index.html" class="active">Blog</a></li>
     </ul>
   </nav>
-  <a href="../contact.html" class="nav-cta">Book a Call</a>
-  <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="nav-end">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme"><span data-t="dark">Dark</span><span data-t="light">Light</span></button>
+    <a href="../contact.html" class="nav-cta">Book a Call</a>
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
 </header>
 
 <div class="mobile" id="mobile">
@@ -143,6 +147,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=theme1" defer></script>
 </body>
 </html>

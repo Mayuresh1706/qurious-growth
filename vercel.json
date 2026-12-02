@@ -11,5 +11,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/light",
+      "destination": "/?theme=light",
+      "permanent": false
+    },
+    {
+      "source": "/dark",
+      "destination": "/?theme=dark",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies/work-in-fintech/light",
+      "destination": "/case-studies/work-in-fintech?theme=light",
+      "permanent": false
+    }
   ]
 }

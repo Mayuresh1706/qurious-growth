@@ -293,3 +293,27 @@
     if (t) t.style.display = 'block';
   };
 })();
+
+/* ---------------------------------------------------- theme toggle ------- */
+(function () {
+  var root = document.documentElement;
+  function label(btn) {
+    var light = root.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    label(btn);
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('qg-theme', next); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('theme', next);
+        history.replaceState(null, '', u);
+      } catch (e) {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(label);
+    });
+  });
+})();

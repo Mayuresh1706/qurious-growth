@@ -573,3 +573,48 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) var(--pad
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ------------------------------------------------- light theme ----------- */
+/* Set on <html data-theme> by the inline script in each page's <head>.
+   Share a light link with ?theme=light (or /light for the home page). */
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{
+  --ink:#FFFFFF;
+  --ink-2:#F6F5F1;
+  --ink-3:#EFEDE7;
+  --line:#E7E4DC;
+  --line-2:#D8D4C9;
+  --porcelain:#111114;
+  --mut:#5C5A55;
+  --mut-2:#7A776F;
+  --brass:#9A7B3C;
+  --brass-dim:rgba(154,123,60,.12);
+  color-scheme:light;
+}
+[data-theme="light"] .nav.scrolled{background:rgba(255,255,255,.84)}
+[data-theme="light"] .mobile{background:rgba(255,255,255,.985)}
+[data-theme="light"] .lightbox{background:rgba(255,255,255,.97)}
+[data-theme="light"] .prose{color:#2A2A2E}
+[data-theme="light"] .prose a{border-bottom-color:rgba(154,123,60,.45)}
+[data-theme="light"] .reel-frame{box-shadow:0 30px 80px rgba(17,17,20,.14),0 0 0 1px rgba(154,123,60,.08)}
+[data-theme="light"] .svc-media:hover{box-shadow:0 22px 60px rgba(17,17,20,.14)}
+[data-theme="light"] .film{box-shadow:0 14px 40px rgba(17,17,20,.12)}
+[data-theme="light"] .promo-frame{box-shadow:0 30px 80px rgba(17,17,20,.16)}
+[data-theme="light"] .cal-shell{box-shadow:0 24px 70px rgba(17,17,20,.10)}
+/* controls that sit on top of video keep their dark-glass look */
+[data-theme="light"] .s-mute svg{fill:#F0EEE9}
+[data-theme="light"] .film-sound.on{color:#F0EEE9}
+[data-theme="light"] .reel-play span{color:#F0EEE9}
+[data-theme="light"] .promo-spin{color:#C9C6BE}
+
+/* -------------------------------------------------- theme toggle --------- */
+.nav-end{display:flex;align-items:center;gap:.75rem}
+.theme-toggle{
+  display:inline-flex;padding:3px;border:1px solid var(--line-2);border-radius:100px;
+  background:var(--ink-2);cursor:pointer;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
+}
+.theme-toggle span{padding:.42rem .7rem;border-radius:100px;line-height:1;transition:background .25s,color .25s}
+:root:not([data-theme="light"]) .theme-toggle [data-t="dark"],
+:root[data-theme="light"] .theme-toggle [data-t="light"]{background:var(--porcelain);color:var(--ink)}
+@media (max-width:420px){.theme-toggle span{padding:.42rem .55rem}}
