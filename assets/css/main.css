@@ -621,3 +621,9 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) var(--pad
 
 /* six nav links: tighten between tablet and laptop widths */
 @media(min-width:901px) and (max-width:1180px){.nav-links{gap:1.15rem}.nav-links a{font-size:.84rem}}
+
+/* guest-first hero + organic note */
+.hero-h{font-size:clamp(2.5rem,7vw,5.8rem)}
+.hero-h .line.sm{font-size:.42em;letter-spacing:-.025em;color:var(--mut);margin-top:.2em}
+.hero h1 .line:nth-child(3)>span{animation-delay:.22s}
+.organic-note{text-align:center;margin:1.4rem 0 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}

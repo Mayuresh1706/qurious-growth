@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://www.quriousgrowth.com/pricing">
 <meta property="og:title" content="Pricing | Qurious Growth">
-<meta property="og:description" content="Monthly podcast plans from Qurious Growth: editing and clips from $2,500, packaging and distribution at $4,000, and the full Partner plan at $5,000.">
+<meta property="og:description" content="Two monthly podcast plans from Qurious Growth: Production at $2,500 for shows that book their own guests, and Partner at $5,000, where we book the guests and run the rest.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Qurious Growth">
 <meta property="og:url" content="https://www.quriousgrowth.com/pricing">
@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <title>Pricing | Qurious Growth</title>
-<meta name="description" content="Monthly podcast plans from Qurious Growth: editing and clips from $2,500, packaging and distribution at $4,000, and the full Partner plan at $5,000.">
+<meta name="description" content="Two monthly podcast plans from Qurious Growth: Production at $2,500 for shows that book their own guests, and Partner at $5,000, where we book the guests and run the rest.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -232,7 +232,7 @@ h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;font-weight:700;margin:0
 .organic{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .organic .odot{width:7px;height:7px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px var(--brass-wash)}
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px;align-items:stretch;max-width:880px;margin-inline:auto}
 .plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:20px;background:var(--ink-2);padding:28px 24px 24px;min-width:0}
 .plan.feat{border-color:rgba(198,166,103,.65);background:radial-gradient(90% 60% at 50% 0%,var(--brass-wash),transparent 70%),var(--ink-2);box-shadow:0 30px 70px -40px rgba(198,166,103,.45)}
 .plan .badge{position:absolute;top:-12px;left:24px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--brass);color:var(--ink);font-weight:500}
@@ -254,11 +254,11 @@ h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;font-weight:700;margin:0
 .plan .founding{display:inline-flex;align-self:flex-start;margin:10px 0 0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid rgba(198,166,103,.45);background:var(--brass-wash);color:var(--brass-2)}
 .plan .sample{display:inline-block;margin-top:12px;font-family:var(--f-mono);font-size:12px;color:var(--brass);text-decoration:none;text-align:center}
 .plan .sample:hover{text-decoration:underline}
-.addons{margin-top:18px;border:1px dashed var(--line-2);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
+.addons{max-width:880px;margin-inline:auto;margin-top:18px;border:1px dashed var(--line-2);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
 .addons .kicker{white-space:nowrap}
 .addons p{margin:0;color:var(--mut);font-size:14.5px}
 .addons p b{color:var(--fg);font-weight:600}
-.pnote{margin:14px 0 0;font-size:13px;color:var(--mut-2)}
+.pnote{max-width:880px;margin:14px auto 0;font-size:13px;color:var(--mut-2)}
 .eps-h{display:flex;align-items:center;gap:12px;margin-top:48px}
 .eps-h h3{font-size:20px}
 .eps-h .line{flex:1;height:1px;background:var(--line)}
@@ -389,7 +389,7 @@ footer .brand{color:var(--fg)}
 <header class="wrap hero ph">
   <div class="crumbs"><span class="pill">Pricing</span><span class="dot"></span>Monthly plans</div>
   <h1>Pick how much of the show <em class="s">we run.</em></h1>
-  <p class="lede">Every plan is monthly and built around four episodes. <b>You record. We handle the edit, the packaging and the distribution</b>, and on Partner, the guests too.</p>
+  <p class="lede">Two monthly plans, both built around four episodes. <b>Bring your own guests and we produce the show, or hand us the whole thing</b>, guests included, like Work in Fintech did.</p>
 </header>
 
 <main>
@@ -397,51 +397,38 @@ footer .brand{color:var(--fg)}
     <section id="pricing" aria-label="Plans">
       <div class="plans">
         <article class="plan" aria-labelledby="p1">
-          <p class="pname" id="p1">Edit</p>
+          <p class="pname" id="p1">Production</p>
           <div class="price"><b>$2,500</b><span>/ month</span></div>
-          <p class="pfor">For shows with guests and a channel already, that need the episodes and clips done properly.</p>
+          <p class="pfor">For shows that already book their own guests and need the episodes, clips and packaging done properly.</p>
           <ul>
             <li><span><b>4 full episodes</b> edited</span></li>
             <li><span><b>25 short-form clips</b> a month</span></li>
             <li>Multicam cuts, sound clean-up and colour</li>
             <li><span><b>Every clip edited for virality:</b> hook first, tight pacing, built to be watched to the end</span></li>
+            <li><span><b>Thumbnails and titles</b> for every episode</span></li>
             <li>Upload-ready files for YouTube, Spotify and socials</li>
           </ul>
           <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
           <a class="sample" href="#episodes">See episodes we've edited ↓</a>
         </article>
 
-        <article class="plan" aria-labelledby="p2">
-          <p class="pname" id="p2">Grow</p>
-          <div class="price"><b>$4,000</b><span>/ month</span></div>
-          <p class="pfor">For shows ready to be found: packaging that earns the click and clips pushed out on every platform.</p>
-          <ul>
-            <li class="inc">Everything in Edit</li>
-            <li><span><b>30 short-form clips</b> a month</span></li>
-            <li><span><b>Packaging:</b> thumbnails and titles for every episode</span></li>
-            <li>Cold-open trailer for every episode</li>
-            <li>Distribution across LinkedIn, X, Instagram, TikTok and YouTube Shorts</li>
-            <li><span><b>$500 ad spend included</b> to boost the best clips</span></li>
-            <li>Monthly performance report</li>
-          </ul>
-          <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
-        </article>
-
         <article class="plan feat" aria-labelledby="p3">
-          <span class="badge">Most complete</span>
+          <span class="badge">Guests included</span>
           <p class="pname" id="p3">Partner</p>
           <div class="price"><b>$5,000</b><span>/ month</span><s class="was">$6,500</s></div>
           <p class="founding">Founding rate, first 3 clients</p>
           <p class="pfor">The plan behind Work in Fintech. You record. We run the rest: who comes on, what gets asked, and who hears about it.</p>
           <ul>
-            <li class="inc">Everything in Grow</li>
+            <li class="inc">Everything in Production</li>
             <li><span><b>40 short-form clips</b> a month</span></li>
             <li><span><b>Guest outreach</b> and booking with industry leaders</span></li>
             <li>Guest research and question briefs</li>
             <li><span><b>Ghost-writing</b> for the host and the show page</span></li>
             <li>LinkedIn page growth</li>
             <li><span><b>Social media kit</b> for every guest to post</span></li>
-            <li>Dedicated strategist and a monthly growth call</li>
+            <li>Cold-open trailer for every episode</li>
+            <li>Distribution across LinkedIn, X, Instagram, TikTok and YouTube Shorts</li>
+            <li>Dedicated strategist, monthly growth call and report</li>
           </ul>
           <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
         </article>
@@ -451,7 +438,7 @@ footer .brand{color:var(--fg)}
         <p class="kicker">Add-ons</p>
         <p><b>Extra episodes, extra clip packs, an episode newsletter, LinkedIn carousels and event coverage</b>, quoted on the call.</p>
       </div>
-      <p class="pnote">Prices in USD, billed monthly, with a 3-month minimum. The standard Partner rate is $6,500. Ad spend beyond the $500 included in Grow and Partner is billed separately.</p>
+      <p class="pnote">Prices in USD, billed monthly, with a 3-month minimum. The standard Partner rate is $6,500.</p>
 
       <div class="eps-h" id="episodes"><h3>Episodes we've edited</h3><span class="line"></span></div>
       <div class="eps">
@@ -468,9 +455,9 @@ footer .brand{color:var(--fg)}
       <p class="kicker">How it works</p>
       <h2 id="how">You hit record. <em class="s">We take it from there.</em></h2>
       <div class="steps">
-        <div class="step"><span class="n">01</span><h3>You record</h3><p>Remote or in the studio. Send us the files and the guest's name.</p></div>
-        <div class="step"><span class="n">02</span><h3>We edit and package</h3><p>The full episode and clips cut for virality, and on Grow and Partner, thumbnails, titles and a trailer.</p></div>
-        <div class="step"><span class="n">03</span><h3>We get it seen</h3><p>Clips go out across your platforms. On Partner we book the guests and write the posts as well.</p></div>
+        <div class="step"><span class="n">01</span><h3>We book, you record</h3><p>On Partner we find, pitch and brief the guest. You record remote or in the studio and send us the files.</p></div>
+        <div class="step"><span class="n">02</span><h3>We edit and package</h3><p>The full episode, clips cut for virality, thumbnails and titles. On Partner, a cold-open trailer too.</p></div>
+        <div class="step"><span class="n">03</span><h3>We get it seen</h3><p>Clips go out across your platforms. On Partner we also write the posts and hand every guest a kit to share.</p></div>
       </div>
     </section>
 
