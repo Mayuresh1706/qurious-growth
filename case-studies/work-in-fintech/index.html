@@ -229,6 +229,45 @@ h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;font-weight:700;margin:0
 .receipt.full{grid-column:1/-1}
 .receipt.full .paper{max-height:none}
 
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:20px;background:var(--ink-2);padding:28px 24px 24px;min-width:0}
+.plan.feat{border-color:rgba(198,166,103,.65);background:radial-gradient(90% 60% at 50% 0%,var(--brass-wash),transparent 70%),var(--ink-2);box-shadow:0 30px 70px -40px rgba(198,166,103,.45)}
+.plan .badge{position:absolute;top:-12px;left:24px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--brass);color:var(--ink);font-weight:500}
+.plan .pname{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin-top:14px}
+.plan .price b{font-size:clamp(38px,4vw,48px);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .price span{color:var(--mut);font-size:14px}
+.plan .pfor{color:var(--mut);font-size:14.5px;line-height:1.5;margin:12px 0 0;min-height:4.5em;text-wrap:pretty}
+.plan ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;flex:1;align-content:start}
+.plan li{display:flex;gap:10px;padding-block:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.plan li::before{content:"✓";color:var(--brass);font-weight:700;flex:none}
+.plan li.inc{color:var(--mut);font-style:normal}
+.plan li.inc::before{content:"↳";font-family:var(--f-mono);font-weight:400}
+.plan li b{font-weight:700}
+.plan .btn{justify-content:center;margin-top:22px}
+.plan:not(.feat) .btn{background:transparent;color:var(--fg);border:1px solid var(--line-2)}
+.plan:not(.feat) .btn:hover{border-color:var(--brass);background:transparent}
+.plan .sample{display:inline-block;margin-top:12px;font-family:var(--f-mono);font-size:12px;color:var(--brass);text-decoration:none;text-align:center}
+.plan .sample:hover{text-decoration:underline}
+.addons{margin-top:18px;border:1px dashed var(--line-2);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
+.addons .kicker{white-space:nowrap}
+.addons p{margin:0;color:var(--mut);font-size:14.5px}
+.addons p b{color:var(--fg);font-weight:600}
+.pnote{margin:14px 0 0;font-size:13px;color:var(--mut-2)}
+.eps-h{display:flex;align-items:center;gap:12px;margin-top:48px}
+.eps-h h3{font-size:20px}
+.eps-h .line{flex:1;height:1px;background:var(--line)}
+.eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.ep{text-decoration:none;min-width:0;display:block}
+.ep .th{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line-2)}
+.ep img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
+.ep .play{position:absolute;inset:auto 10px 10px auto;width:34px;height:34px;border-radius:50%;background:rgba(8,8,10,.72);display:grid;place-items:center;color:#F0EEE9;font-size:12px;border:1px solid rgba(240,238,233,.25)}
+.ep:hover img{transform:scale(1.04)}
+.ep:hover .th{border-color:var(--brass)}
+.ep b{display:block;margin-top:10px;font-size:14.5px;letter-spacing:-.01em;line-height:1.35}
+.ep span.s2{font-size:12.5px;color:var(--mut)}
+
 /* share + cta */
 .share{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:72px;padding-block:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
 .ghost{font:600 13px/1 var(--f-display);color:var(--fg);background:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;cursor:pointer}
@@ -276,6 +315,13 @@ footer .brand{color:var(--fg)}
   .guests{gap:14px}
   .post{flex-basis:82%}
   .stat{padding:20px 16px}
+  .addons{grid-template-columns:1fr}
+  .eps{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media (max-width:900px){
+  .plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+  .plan .pfor{min-height:0}
+  .eps{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .track{animation:none}
@@ -591,6 +637,81 @@ footer .brand{color:var(--fg)}
       </div>
       <p class="rail-hint">Hover a post to scroll it · swipe for more</p>
     </div>
+  </div>
+
+  <div class="wrap">
+    <section id="pricing" aria-labelledby="price">
+      <div class="col">
+        <p class="kicker">Pricing</p>
+        <h2 id="price">Pick how much of the show <em class="s">we run.</em></h2>
+        <p class="body">Every plan is monthly and built around four episodes. Start with editing, add packaging and distribution, or hand us the whole show like Work in Fintech did.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="p1">
+          <p class="pname" id="p1">Edit</p>
+          <div class="price"><b>$2,500</b><span>/ month</span></div>
+          <p class="pfor">For shows with guests and a channel already, that need the episodes and clips done properly.</p>
+          <ul>
+            <li><span><b>4 full episodes</b> edited</span></li>
+            <li><span><b>25 short-form clips</b> a month</span></li>
+            <li>Multicam cuts, sound clean-up and colour</li>
+            <li>Captions on every clip</li>
+            <li>Upload-ready files for YouTube, Spotify and socials</li>
+          </ul>
+          <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
+          <a class="sample" href="#episodes">See episodes we've edited ↓</a>
+        </article>
+
+        <article class="plan" aria-labelledby="p2">
+          <p class="pname" id="p2">Grow</p>
+          <div class="price"><b>$4,000</b><span>/ month</span></div>
+          <p class="pfor">For shows ready to be found: packaging that earns the click and clips pushed out on every platform.</p>
+          <ul>
+            <li class="inc">Everything in Edit</li>
+            <li><span><b>30 short-form clips</b> a month</span></li>
+            <li><span><b>Packaging:</b> thumbnails and titles for every episode</span></li>
+            <li>Cold-open trailer for every episode</li>
+            <li>Distribution across LinkedIn, X, Instagram, TikTok and YouTube Shorts</li>
+            <li><span><b>$500 ad spend included</b> to boost the best clips</span></li>
+            <li>Monthly performance report</li>
+          </ul>
+          <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="plan feat" aria-labelledby="p3">
+          <span class="badge">Most complete</span>
+          <p class="pname" id="p3">Partner</p>
+          <div class="price"><b>$5,000</b><span>/ month</span></div>
+          <p class="pfor">The plan behind Work in Fintech. You record. We run the rest: who comes on, what gets asked, and who hears about it.</p>
+          <ul>
+            <li class="inc">Everything in Grow</li>
+            <li><span><b>40 short-form clips</b> a month</span></li>
+            <li><span><b>Guest outreach</b> and booking with industry leaders</span></li>
+            <li>Guest research and question briefs</li>
+            <li><span><b>Ghost-writing</b> for the host and the show page</span></li>
+            <li>LinkedIn page growth</li>
+            <li><span><b>Social media kit</b> for every guest to post</span></li>
+            <li>Dedicated strategist and a monthly growth call</li>
+          </ul>
+          <a class="btn" href="/contact.html">Book a call <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="addons">
+        <p class="kicker">Add-ons</p>
+        <p><b>Extra episodes, extra clip packs, an episode newsletter, LinkedIn carousels and event coverage</b>, quoted on the call.</p>
+      </div>
+      <p class="pnote">Prices in USD, billed monthly, with a 3-month minimum. Ad spend beyond the $500 included in Grow and Partner is billed separately.</p>
+
+      <div class="eps-h" id="episodes"><h3>Episodes we've edited</h3><span class="line"></span></div>
+      <div class="eps">
+        <a class="ep" href="https://www.youtube.com/watch?v=ppfwuG5AcPQ" target="_blank" rel="noopener"><div class="th"><img src="/assets/case-wif/guests/youakim.jpg" alt="Episode thumbnail: Charlie Youakim of Sezzle" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><b>$35M → $3B in 36 months</b><span class="s2">Charlie Youakim, Sezzle</span></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=wAsIxlecrTU" target="_blank" rel="noopener"><div class="th"><img src="/assets/case-wif/guests/paroma.jpg" alt="Episode thumbnail: Paroma Chatterjee of Revolut India" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><b>Revolut's $670M plan for India</b><span class="s2">Paroma Chatterjee, Revolut India</span></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=c5edPuWVTxc" target="_blank" rel="noopener"><div class="th"><img src="/assets/case-wif/guests/abraham.jpg" alt="Episode thumbnail: Leif Abraham of Public" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><b>Scaling Public.com to $1.2B+</b><span class="s2">Leif Abraham, Public</span></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=IGSchA7dMzc" target="_blank" rel="noopener"><div class="th"><img src="/assets/case-wif/guests/weaver.jpg" alt="Episode thumbnail: Matt Weaver of OpenAI" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><b>AI adoption at the biggest banks</b><span class="s2">Matt Weaver, OpenAI</span></a>
+      </div>
+    </section>
   </div>
 
   <div class="wrap read">
