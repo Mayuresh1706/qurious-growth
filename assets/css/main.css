@@ -618,3 +618,6 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) var(--pad
 :root:not([data-theme="light"]) .theme-toggle [data-t="dark"],
 :root[data-theme="light"] .theme-toggle [data-t="light"]{background:var(--porcelain);color:var(--ink)}
 @media (max-width:420px){.theme-toggle span{padding:.42rem .55rem}}
+
+/* six nav links: tighten between tablet and laptop widths */
+@media(min-width:901px) and (max-width:1180px){.nav-links{gap:1.15rem}.nav-links a{font-size:.84rem}}
