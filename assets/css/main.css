@@ -650,3 +650,4 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) var(--pad
 .gw-hint{font-family:var(--mono);font-size:11.5px;color:var(--mut-2);letter-spacing:.04em;margin-top:.9rem}
 @media (max-width:640px){.gw-post{width:80vw}.gw-shot{height:400px}.gw-post:hover .gw-shot img{transform:translateY(calc(-100% + 400px))}}
 @media (prefers-reduced-motion:reduce){.gw-shot img{transition:none}.gw-post:hover .gw-shot img{transform:none}}
+
